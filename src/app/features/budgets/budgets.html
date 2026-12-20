@@ -1,0 +1,160 @@
+<header class="topbar">
+  <div>
+    <h1>Budgets</h1>
+    <p>Plan your spending and stay within your limits.</p>
+  </div>
+
+  <div class="topbar-actions">
+    <button class="primary-button" type="button" (click)="openAddForm()">
+      + Create Budget
+    </button>
+  </div>
+</header>
+
+<section class="summary-grid">
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Total Budget</span>
+      <span class="card-icon purple">◈</span>
+    </div>
+    <h2>EGP {{ totalBudget | number:'1.0-2' }}</h2>
+    <div class="card-footer">Combined budget limits</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Total Spent</span>
+      <span class="card-icon orange">↗</span>
+    </div>
+    <h2>EGP {{ totalSpent | number:'1.0-2' }}</h2>
+    <div class="card-footer">{{ totalPercentage }}% of total budget</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Remaining</span>
+      <span class="card-icon green">✓</span>
+    </div>
+    <h2>EGP {{ totalRemaining | number:'1.0-2' }}</h2>
+    <div class="card-footer">Available to spend</div>
+  </article>
+</section>
+
+<section class="panel" *ngIf="showForm">
+  <div class="panel-heading">
+    <div>
+      <h3>{{ editingId ? 'Edit Budget' : 'Create Budget' }}</h3>
+      <p>Set a spending limit for a category.</p>
+    </div>
+  </div>
+
+  <form class="budget-form" (ngSubmit)="saveBudget()">
+    <div class="form-field">
+      <label>Category</label>
+      <select name="category" [(ngModel)]="form.category" required>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Budget Limit (EGP)</label>
+      <input
+        type="number"
+        name="limitAmount"
+        [(ngModel)]="form.limitAmount"
+        min="0.01"
+        step="0.01"
+        required
+      >
+    </div>
+
+    <div class="form-field">
+      <label>Period</label>
+      <select name="period" [(ngModel)]="form.period">
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label>Start Date</label>
+      <input type="date" name="startDate" [(ngModel)]="form.startDate" required>
+    </div>
+
+    <div class="form-field">
+      <label>End Date</label>
+      <input type="date" name="endDate" [(ngModel)]="form.endDate" required>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary-button" type="submit" [disabled]="saving">
+        {{ saving ? 'Saving...' : (editingId ? 'Update Budget' : 'Save Budget') }}
+      </button>
+      <button class="cancel-button" type="button" (click)="cancelForm()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</section>
+
+<div class="message error-message" *ngIf="error">{{ error }}</div>
+<div class="message success-message" *ngIf="success">{{ success }}</div>
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h3>Budget Categories</h3>
+      <p>Track your spending by category.</p>
+    </div>
+  </div>
+
+  <p class="empty-state" *ngIf="loading">Loading budgets...</p>
+
+  <div class="empty-state" *ngIf="!loading && budgets.length === 0">
+    <h3>No budgets yet</h3>
+    <p>Create your first budget to start tracking your spending.</p>
+    <button class="primary-button" type="button" (click)="openAddForm()">
+      + Create Budget
+    </button>
+  </div>
+
+  <div class="budget-list" *ngIf="!loading && budgets.length > 0">
+    <div class="budget-item" *ngFor="let budget of budgets">
+      <div class="budget-label">
+        <span>{{ budget.category }}</span>
+        <strong>
+          EGP {{ budget.spent | number:'1.0-2' }}
+          / {{ budget.limitAmount | number:'1.0-2' }}
+        </strong>
+      </div>
+
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [ngClass]="getProgressClass(budget.percentage)"
+          [style.width.%]="getProgressWidth(budget.percentage)"
+        ></div>
+      </div>
+
+      <div class="budget-details">
+        <small>
+          {{ budget.percentage }}% used ·
+          EGP {{ budget.remaining | number:'1.0-2' }}
+          {{ budget.remaining >= 0 ? 'remaining' : 'over budget' }}
+        </small>
+
+        <span class="period-label">{{ budget.period }}</span>
+      </div>
+
+      <div class="budget-actions">
+        <button type="button" (click)="editBudget(budget)">Edit</button>
+        <button type="button" class="delete-button" (click)="deleteBudget(budget)">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

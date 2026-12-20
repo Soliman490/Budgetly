@@ -1,0 +1,222 @@
+<header class="topbar">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Your financial overview at a glance.</p>
+  </div>
+
+  <div class="topbar-actions">
+    <span class="date-button">▦ {{ today | date:'MMMM yyyy' }}</span>
+    <button class="refresh-button" (click)="loadDashboard()">↻ Refresh</button>
+  </div>
+</header>
+
+@if (loading) {
+  <div class="dashboard-message">Loading your financial data...</div>
+} @else {
+  @if (errorMessage) {
+    <div class="dashboard-error">{{ errorMessage }}</div>
+  }
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Balance</span>
+        <span class="card-icon purple">◈</span>
+      </div>
+      <h2>EGP {{ balance | number:'1.2-2' }}</h2>
+      <div class="card-footer">Income minus expenses</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Income</span>
+        <span class="card-icon green">↙</span>
+      </div>
+      <h2>EGP {{ totalIncome | number:'1.2-2' }}</h2>
+      <div class="card-footer">All recorded income</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>Total Expenses</span>
+        <span class="card-icon orange">↗</span>
+      </div>
+      <h2>EGP {{ totalExpenses | number:'1.2-2' }}</h2>
+      <div class="card-footer">All recorded expenses</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top">
+        <span>This Month's Spending</span>
+        <span class="card-icon blue">▤</span>
+      </div>
+      <h2>EGP {{ currentMonthExpenses | number:'1.2-2' }}</h2>
+      <div class="card-footer">Expenses this month</div>
+    </article>
+  </section>
+
+  <section class="charts-grid">
+    <article class="panel income-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Income vs Expenses</h3>
+          <p>Your actual activity over the last 6 months</p>
+        </div>
+      </div>
+      <div class="income-chart">
+        <canvas id="incomeChart"></canvas>
+      </div>
+    </article>
+
+    <article class="panel expense-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Expenses Breakdown</h3>
+          <p>{{ periodLabel }} spending by category</p>
+        </div>
+      </div>
+
+      <div class="expense-chart">
+        <canvas id="expenseChart"></canvas>
+      </div>
+
+      <div class="legend">
+        @for (category of expenseCategories; track category.name) {
+          <span>
+            <i class="dot" [style.background]="category.color"></i>
+            {{ category.name }}
+            <b>{{ category.percentage }}%</b>
+          </span>
+        } @empty {
+          <p class="empty-note">No expenses recorded yet.</p>
+        }
+      </div>
+    </article>
+  </section>
+
+  <section class="goals-section panel">
+    <div class="panel-heading">
+      <div>
+        <h3>Savings Goals</h3>
+        <p>Track how close you are to reaching your goals</p>
+      </div>
+      <a routerLink="/goals">View All →</a>
+    </div>
+
+    <div class="goals-summary">
+      <div>
+        <span>Total Saved</span>
+        <strong>EGP {{ totalGoalSaved | number:'1.0-0' }}</strong>
+      </div>
+      <div>
+        <span>Total Target</span>
+        <strong>EGP {{ totalGoalTarget | number:'1.0-0' }}</strong>
+      </div>
+      <div>
+        <span>Active Goals</span>
+        <strong>{{ activeGoals.length }}</strong>
+      </div>
+    </div>
+
+    <div class="goals-list">
+      @for (goal of activeGoals; track goal._id) {
+        <div class="goal-item">
+          <div class="goal-label">
+            <div>
+              <strong>{{ goal.title }}</strong>
+              <small>Deadline: {{ goal.deadline | date:'mediumDate' }}</small>
+            </div>
+            <strong>{{ getGoalPercentage(goal) | number:'1.0-0' }}%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="goal-progress-fill"
+              [style.width.%]="getGoalPercentage(goal)">
+            </div>
+          </div>
+          <div class="goal-amounts">
+            <span>Saved: EGP {{ goal.savedAmount | number:'1.0-0' }}</span>
+            <span>Remaining: EGP {{ (goal.remaining ?? (goal.targetAmount - goal.savedAmount)) | number:'1.0-0' }}</span>
+          </div>
+        </div>
+      } @empty {
+        <div class="goals-empty">
+          <strong>{{ goals.length ? 'All goals completed!' : 'No savings goals yet' }}</strong>
+          <p>{{ goals.length ? 'Great work! You reached all your savings targets.' : 'Create your first savings goal and track your progress here.' }}</p>
+          <a routerLink="/goals">{{ goals.length ? 'View Goals' : 'Create a Goal' }}</a>
+        </div>
+      }
+    </div>
+  </section>
+  <section class="bottom-grid">
+    <article class="panel transactions-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Recent Transactions</h3>
+          <p>Your latest financial activities</p>
+        </div>
+        <a routerLink="/transactions">View All →</a>
+      </div>
+
+      <div class="transaction-list">
+        @for (transaction of recentTransactions; track transaction._id) {
+          <div class="transaction">
+            <div class="transaction-icon">{{ getTransactionIcon(transaction) }}</div>
+            <div class="transaction-info">
+              <strong>{{ transaction.title }}</strong>
+              <small>{{ transaction.category }} · {{ getTransactionDate(transaction.date) }}</small>
+            </div>
+            <strong class="amount"
+              [class.income-amount]="transaction.type === 'income'"
+              [class.expense-amount]="transaction.type === 'expense'">
+              {{ transaction.type === 'income' ? '+' : '-' }}
+              EGP {{ transaction.amount | number:'1.2-2' }}
+            </strong>
+          </div>
+        } @empty {
+          <div class="empty-state">
+            <span>💳</span>
+            <strong>No transactions yet</strong>
+            <p>Add your first transaction to see it here.</p>
+            <a routerLink="/transactions">Add Transaction</a>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="panel budget-panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Monthly Budgets</h3>
+          <p>Your spending limits and progress</p>
+        </div>
+        <a routerLink="/budgets">View All →</a>
+      </div>
+
+      @for (budget of monthlyBudgets; track budget._id) {
+        <div class="budget-item">
+          <div class="budget-label">
+            <span>{{ budget.category }}</span>
+            <strong>
+              {{ budget.spent | number:'1.0-0' }} / {{ budget.limitAmount | number:'1.0-0' }} EGP
+            </strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill"
+              [style.width.%]="getBudgetPercentage(budget)"
+              [style.background]="getBudgetColor(budget)">
+            </div>
+          </div>
+          <small>{{ getBudgetPercentage(budget) | number:'1.0-0' }}% used</small>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <span>🎯</span>
+          <strong>No monthly budgets yet</strong>
+          <p>Create a budget to track your spending.</p>
+          <a routerLink="/budgets">Create Budget</a>
+        </div>
+      }
+    </article>
+  </section>
+}
+

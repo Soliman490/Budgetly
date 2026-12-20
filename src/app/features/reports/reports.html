@@ -1,0 +1,170 @@
+<header class="topbar">
+  <div>
+    <h1>Financial Reports</h1>
+    <p>Analyze your financial performance.</p>
+  </div>
+  <div class="topbar-actions">
+    <button class="date-button" type="button" (click)="loadReports()" [disabled]="loading">
+      {{ loading ? 'Refreshing...' : 'Refresh Reports' }}
+    </button>
+  </div>
+</header>
+
+@if (loading && !report) {
+  <p>Loading financial reports...</p>
+} @else if (errorMessage && !report) {
+  <section class="panel">
+    <p class="error-message">{{ errorMessage }}</p>
+    <button class="date-button" type="button" (click)="loadReports()">Try Again</button>
+  </section>
+} @else if (report) {
+  @if (errorMessage) {
+    <p class="error-message">{{ errorMessage }}</p>
+  }
+
+  <p class="report-note">Based on all recorded transactions, budgets, and savings goals.</p>
+
+  <section class="summary-grid">
+    <article class="summary-card">
+      <div class="card-top"><span>Total Income</span><span class="card-icon green">↗</span></div>
+      <h2>EGP {{ report.incomeVsExpenses.totalIncome | number:'1.0-2' }}</h2>
+      <div class="card-footer">All recorded income</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top"><span>Total Expenses</span><span class="card-icon orange">↘</span></div>
+      <h2>EGP {{ report.incomeVsExpenses.totalExpenses | number:'1.0-2' }}</h2>
+      <div class="card-footer">All recorded expenses</div>
+    </article>
+
+    <article class="summary-card">
+      <div class="card-top"><span>Net Savings</span><span class="card-icon purple">◎</span></div>
+      <h2>EGP {{ report.incomeVsExpenses.netSavings | number:'1.0-2' }}</h2>
+      <div class="card-footer">Income minus expenses</div>
+    </article>
+  </section>
+
+  <section class="reports-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Income vs Expenses</h3>
+          <p>Overall financial comparison</p>
+        </div>
+      </div>
+
+      <div class="report-bars">
+        <div class="bar-row">
+          <span>Income</span>
+          <div class="progress-track">
+            <div class="progress-fill green-fill"
+                 [style.width.%]="report.incomeVsExpenses.totalIncome / incomeVsExpensesMax * 100"></div>
+          </div>
+          <strong>{{ report.incomeVsExpenses.totalIncome | number:'1.0-0' }}</strong>
+        </div>
+
+        <div class="bar-row">
+          <span>Expenses</span>
+          <div class="progress-track">
+            <div class="progress-fill orange-fill"
+                 [style.width.%]="report.incomeVsExpenses.totalExpenses / incomeVsExpensesMax * 100"></div>
+          </div>
+          <strong>{{ report.incomeVsExpenses.totalExpenses | number:'1.0-0' }}</strong>
+        </div>
+
+        <div class="bar-row">
+          <span>Savings</span>
+          <div class="progress-track">
+            <div class="progress-fill purple-fill"
+                 [style.width.%]="savingsPercentage"></div>
+          </div>
+          <strong>{{ report.incomeVsExpenses.netSavings | number:'1.0-0' }}</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <div>
+          <h3>Budget Performance</h3>
+          <p>Spending against your recorded budgets</p>
+        </div>
+      </div>
+
+      <div class="budget-report">
+        <div><span>Total Budget</span><strong>EGP {{ totalBudget | number:'1.0-2' }}</strong></div>
+        <div><span>Total Spent</span><strong>EGP {{ totalSpent | number:'1.0-2' }}</strong></div>
+        <div>
+          <span>Remaining</span>
+          <strong [class.positive]="remainingBudget >= 0">
+            EGP {{ remainingBudget | number:'1.0-2' }}
+          </strong>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill purple-fill" [style.width.%]="budgetPercentage"></div>
+      </div>
+      <p class="report-note">{{ budgetPercentage | number:'1.0-1' }}% of your total budget has been used.</p>
+    </article>
+  </section>
+
+  <section class="panel report-section">
+    <div class="panel-heading">
+      <div>
+        <h3>Expenses by Category</h3>
+        <p>Where your money is going</p>
+      </div>
+    </div>
+
+    @if (report.expensesByCategory.length === 0) {
+      <p class="report-note">No expense data available yet.</p>
+    } @else {
+      <div class="report-bars">
+        @for (item of report.expensesByCategory; track trackByCategory($index, item)) {
+          <div class="bar-row">
+            <span>{{ item._id }}</span>
+            <div class="progress-track">
+              <div class="progress-fill orange-fill"
+                   [style.width.%]="item.total / maxCategoryExpense * 100"></div>
+            </div>
+            <strong>EGP {{ item.total | number:'1.0-0' }}</strong>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <section class="panel report-section">
+    <div class="panel-heading">
+      <div>
+        <h3>Savings Goals Progress</h3>
+        <p>Your progress toward financial goals</p>
+      </div>
+    </div>
+
+    @if (report.savingsProgress.length === 0) {
+      <p class="report-note">No savings goals available yet.</p>
+    } @else {
+      <div class="report-goals">
+        @for (goal of report.savingsProgress; track trackByTitle($index, goal)) {
+          <div class="report-goal">
+            <div class="goal-report-heading">
+              <strong>{{ goal.title }}</strong>
+              <span>{{ goal.percentage }}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill purple-fill"
+                   [style.width.%]="goal.percentage"></div>
+            </div>
+            <p class="report-note">
+              EGP {{ goal.savedAmount | number:'1.0-2' }} saved of
+              EGP {{ goal.targetAmount | number:'1.0-2' }}
+              · EGP {{ goal.remaining | number:'1.0-2' }} remaining
+            </p>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

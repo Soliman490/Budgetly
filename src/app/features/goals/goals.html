@@ -1,0 +1,140 @@
+<header class="topbar">
+  <div>
+    <h1>Financial Goals</h1>
+    <p>Set savings goals and track your progress.</p>
+  </div>
+  <div class="topbar-actions">
+    <button class="primary-button" type="button" (click)="openCreateForm()">+ Create Goal</button>
+  </div>
+</header>
+
+<section class="summary-grid">
+  <article class="summary-card">
+    <div class="card-top"><span>Total Savings</span><span class="card-icon green">♧</span></div>
+    <h2>EGP {{ totalSavings | number:'1.0-2' }}</h2>
+    <div class="card-footer">Across all goals</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top"><span>Active Goals</span><span class="card-icon purple">◎</span></div>
+    <h2>{{ activeGoals }}</h2>
+    <div class="card-footer">Currently in progress</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top"><span>Target Amount</span><span class="card-icon blue">◈</span></div>
+    <h2>EGP {{ totalTarget | number:'1.0-2' }}</h2>
+    <div class="card-footer">Total target of all goals</div>
+  </article>
+</section>
+
+@if (showForm) {
+  <section class="panel goal-form-panel">
+    <h2>{{ editingId ? 'Edit Goal' : 'Create New Goal' }}</h2>
+
+    @if (errorMessage) {
+      <p class="error-message">{{ errorMessage }}</p>
+    }
+
+    <form (ngSubmit)="saveGoal()">
+      <label>
+        Goal title
+        <input type="text" name="title" [(ngModel)]="form.title" required maxlength="100">
+      </label>
+
+      <label>
+        Target amount (EGP)
+        <input type="number" name="targetAmount" [(ngModel)]="form.targetAmount" min="1" required>
+      </label>
+
+      <label>
+        Saved amount (EGP)
+        <input type="number" name="savedAmount" [(ngModel)]="form.savedAmount" min="0" required>
+      </label>
+
+      <label>
+        Deadline
+        <input type="date" name="deadline" [(ngModel)]="form.deadline" required>
+      </label>
+
+      <label>
+        Description
+        <textarea name="description" [(ngModel)]="form.description" rows="3"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button class="primary-button" type="submit" [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingId ? 'Save Changes' : 'Create Goal') }}
+        </button>
+        <button type="button" class="secondary-button" (click)="closeForm()">Cancel</button>
+      </div>
+    </form>
+  </section>
+}
+
+@if (errorMessage && !showForm) {
+  <p class="error-message">{{ errorMessage }}</p>
+}
+
+@if (loading) {
+  <p>Loading goals...</p>
+} @else if (goals.length === 0) {
+  <section class="panel empty-state">
+    <h3>No goals yet</h3>
+    <p>Create your first financial goal and start tracking your savings.</p>
+    <button class="primary-button" type="button" (click)="openCreateForm()">+ Create Goal</button>
+  </section>
+} @else {
+  <section class="goals-grid">
+    @for (goal of goals; track trackGoal($index, goal)) {
+      <article class="panel goal-card">
+        <div class="goal-icon purple">◎</div>
+        <h3>{{ goal.title }}</h3>
+        <p>{{ goal.description || 'No description added.' }}</p>
+
+        <h2>
+          EGP {{ goal.savedAmount | number:'1.0-2' }}
+          <small>/ {{ goal.targetAmount | number:'1.0-2' }}</small>
+        </h2>
+
+        <div class="progress-track">
+          <div class="progress-fill purple-fill"
+               [style.width.%]="getPercentage(goal)"></div>
+        </div>
+
+        <div class="goal-footer">
+          <span>{{ getPercentage(goal) | number:'1.0-0' }}% completed</span>
+          <span>EGP {{ getRemaining(goal) | number:'1.0-2' }} left</span>
+        </div>
+
+        <p class="goal-deadline">Deadline: {{ goal.deadline | date:'mediumDate' }}</p>
+
+        <div class="add-savings-section">
+          <label>
+            Add savings (EGP)
+            <input
+              type="number"
+              min="0.01"
+              [max]="getRemaining(goal)"
+              placeholder="Enter amount"
+              [(ngModel)]="savingsInputs[goal._id]"
+              [ngModelOptions]="{standalone: true}">
+          </label>
+
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="addingSavingsId === goal._id || getRemaining(goal) <= 0"
+            (click)="addSavings(goal)">
+            {{ addingSavingsId === goal._id ? 'Adding...' : 'Add Savings' }}
+          </button>
+        </div>
+        <div class="goal-actions">
+          <button type="button" class="secondary-button" (click)="editGoal(goal)">Edit</button>
+          <button type="button" class="delete-button" (click)="deleteGoal(goal)">Delete</button>
+        </div>
+      </article>
+    }
+  </section>
+}
+

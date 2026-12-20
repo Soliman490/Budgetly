@@ -1,0 +1,133 @@
+
+:host {
+  display: block;
+}
+
+.settings-panel {
+  margin-bottom: 20px;
+}
+
+.settings-heading {
+  margin-bottom: 22px;
+}
+
+.settings-heading h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.settings-heading p,
+.setting-row p {
+  color: #9999aa;
+  font-size: 11px;
+  margin: 0;
+}
+
+.settings-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.settings-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings-form input,
+.setting-row select {
+  border: 1px solid #e8e8ef;
+  border-radius: 8px;
+  padding: 11px;
+  background: white;
+  color: #333;
+  font-size: 12px;
+}
+
+.primary-button,
+.secondary-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary-button {
+  background: #685be8;
+  color: white;
+}
+
+.secondary-button {
+  background: #f0efff;
+  color: #685be8;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #f0f0f5;
+}
+
+.setting-row strong {
+  font-size: 12px;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.setting-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #685be8;
+}
+
+@media (max-width: 600px) {
+  .settings-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.password-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.password-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.password-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.password-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.password-error {
+  color: #dc2626;
+  margin: 0;
+}
+
+.password-success {
+  color: #16a34a;
+  margin: 0;
+}

@@ -1,0 +1,102 @@
+<header class="topbar">
+  <div>
+    <h1>Settings</h1>
+    <p>Manage your account and application preferences.</p>
+  </div>
+</header>
+
+<section class="panel settings-panel">
+  <div class="settings-heading">
+    <h3>Profile Information</h3>
+    <p>Update your personal account details.</p>
+  </div>
+  <div class="settings-form">
+    <label>Full Name<input type="text" value="Soliman Emam"></label>
+    <label>Email Address<input type="email" value="soliman@example.com"></label>
+    <label>Phone Number<input type="tel" placeholder="Enter your phone number"></label>
+  </div>
+  <button class="primary-button" type="button">Save Changes</button>
+</section>
+
+<section class="panel settings-panel">
+  <div class="settings-heading">
+    <h3>Preferences</h3>
+    <p>Customize how Budgetly works.</p>
+  </div>
+  <div class="setting-row">
+    <div><strong>Currency</strong><p>Choose your preferred currency.</p></div>
+    <select>
+      <option>EGP - Egyptian Pound</option>
+      <option>USD - US Dollar</option>
+      <option>EUR - Euro</option>
+    </select>
+  </div>
+  <div class="setting-row">
+    <div><strong>Notifications</strong><p>Receive budget and expense reminders.</p></div>
+    <input type="checkbox" checked>
+  </div>
+  <div class="setting-row">
+    <div><strong>Monthly Summary</strong><p>Receive a monthly financial summary.</p></div>
+    <input type="checkbox" checked>
+  </div>
+</section>
+
+<section class="panel settings-panel">
+  <div class="settings-heading">
+    <h3>Security</h3>
+    <p>Manage your account security.</p>
+  </div>
+
+  <div class="setting-row">
+    <div>
+      <strong>Password</strong>
+      <p>Change your account password.</p>
+    </div>
+    <button
+      class="secondary-button"
+      type="button"
+      (click)="showPasswordForm = !showPasswordForm">
+      {{ showPasswordForm ? 'Cancel' : 'Change Password' }}
+    </button>
+  </div>
+
+  <form *ngIf="showPasswordForm" class="password-form" (ngSubmit)="changePassword()">
+    <label>
+      Current Password
+      <input
+        type="password"
+        name="currentPassword"
+        [(ngModel)]="currentPassword"
+        autocomplete="current-password"
+        required>
+    </label>
+
+    <label>
+      New Password
+      <input
+        type="password"
+        name="newPassword"
+        [(ngModel)]="newPassword"
+        autocomplete="new-password"
+        minlength="8"
+        required>
+    </label>
+
+    <label>
+      Confirm New Password
+      <input
+        type="password"
+        name="confirmPassword"
+        [(ngModel)]="confirmPassword"
+        autocomplete="new-password"
+        required>
+    </label>
+
+    <p *ngIf="errorMessage" class="password-error">{{ errorMessage }}</p>
+    <p *ngIf="successMessage" class="password-success">{{ successMessage }}</p>
+
+    <button class="primary-button" type="submit" [disabled]="loading">
+      {{ loading ? 'Updating...' : 'Update Password' }}
+    </button>
+  </form>
+</section>

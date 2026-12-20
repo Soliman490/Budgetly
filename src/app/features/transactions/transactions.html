@@ -1,0 +1,195 @@
+<header class="topbar">
+  <div>
+    <h1>Transactions</h1>
+    <p>Track and manage all your financial activities.</p>
+  </div>
+  <div class="topbar-actions">
+    <button class="primary-button" (click)="openAddForm()">+ Add Transaction</button>
+  </div>
+</header>
+
+@if (success) {
+  <div class="success-message">{{ success }}</div>
+}
+
+@if (error && !showForm) {
+  <div class="error-message">{{ error }}</div>
+}
+
+<section class="summary-grid">
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Total Transactions</span>
+      <span class="card-icon purple">▤</span>
+    </div>
+    <h2>{{ currentMonthTransactions.length }}</h2>
+    <div class="card-footer">This month</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Total Income</span>
+      <span class="card-icon green">↙</span>
+    </div>
+    <h2>EGP {{ totalIncome | number:'1.0-2' }}</h2>
+    <div class="card-footer">This month</div>
+  </article>
+
+  <article class="summary-card">
+    <div class="card-top">
+      <span>Total Expenses</span>
+      <span class="card-icon orange">↗</span>
+    </div>
+    <h2>EGP {{ totalExpenses | number:'1.0-2' }}</h2>
+    <div class="card-footer">This month</div>
+  </article>
+</section>
+
+@if (showForm) {
+  <section class="panel form-panel">
+    <div class="panel-heading">
+      <div>
+        <h3>{{ editingId ? 'Edit Transaction' : 'Add Transaction' }}</h3>
+        <p>Enter your transaction details below.</p>
+      </div>
+    </div>
+
+    @if (error) {
+      <div class="error-message">{{ error }}</div>
+    }
+
+    <form (ngSubmit)="saveTransaction()">
+      <div class="form-grid">
+        <label>
+          Description
+          <input
+            type="text"
+            name="title"
+            [(ngModel)]="form.title"
+            placeholder="e.g. Grocery shopping"
+            required
+          />
+        </label>
+
+        <label>
+          Amount (EGP)
+          <input
+            type="number"
+            name="amount"
+            [(ngModel)]="form.amount"
+            min="0.01"
+            step="0.01"
+            required
+          />
+        </label>
+
+        <label>
+          Type
+          <select name="type" [(ngModel)]="form.type" (ngModelChange)="onTypeChange($event)">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+
+        <label>
+          Category
+          <select
+            name="category"
+            [(ngModel)]="form.category"
+            required
+          >
+            <option value="" disabled>Select category</option>
+            @for (category of availableCategories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Date
+          <input
+            type="date"
+            name="date"
+            [(ngModel)]="form.date"
+            required
+          />
+        </label>
+
+        <label>
+          Note (optional)
+          <input
+            type="text"
+            name="note"
+            [(ngModel)]="form.note"
+            placeholder="Additional details"
+          />
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-button" (click)="cancelForm()">
+          Cancel
+        </button>
+        <button type="submit" class="primary-button" [disabled]="saving">
+          {{ saving ? 'Saving...' : (editingId ? 'Update Transaction' : 'Save Transaction') }}
+        </button>
+      </div>
+    </form>
+  </section>
+}
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <h3>Recent Transactions</h3>
+      <p>View and manage your transactions.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <p class="empty-message">Loading transactions...</p>
+  } @else if (transactions.length === 0) {
+    <p class="empty-message">No transactions yet. Click Add Transaction to get started.</p>
+  } @else {
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (transaction of transactions; track transaction._id) {
+            <tr>
+              <td>{{ transaction.title }}</td>
+              <td>{{ transaction.category }}</td>
+              <td>{{ transaction.date | date:'mediumDate' }}</td>
+              <td>
+                <span class="status" [class.expense]="transaction.type === 'expense'"
+                  [class.income]="transaction.type === 'income'">
+                  {{ transaction.type === 'expense' ? 'Expense' : 'Income' }}
+                </span>
+              </td>
+              <td [class.expense-amount]="transaction.type === 'expense'"
+                  [class.income-amount]="transaction.type === 'income'">
+                {{ transaction.type === 'expense' ? '-' : '+' }}
+                EGP {{ transaction.amount | number:'1.0-2' }}
+              </td>
+              <td class="actions-cell">
+                <button class="edit-button" (click)="editTransaction(transaction)">Edit</button>
+                <button class="delete-button" (click)="deleteTransaction(transaction)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+

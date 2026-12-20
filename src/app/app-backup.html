@@ -1,0 +1,260 @@
+
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <span>Budgetly</span>
+    </div>
+
+    <div class="nav-label">MENU</div>
+
+    <nav class="navigation">
+      <a class="nav-item active" href="#">
+        <span>▦</span> Dashboard
+      </a>
+      <a class="nav-item" href="#">
+        <span>↗</span> Transactions
+      </a>
+      <a class="nav-item" href="#">
+        <span>⇄</span> Income
+      </a>
+      <a class="nav-item" href="#">
+        <span>◉</span> Budgets
+      </a>
+      <a class="nav-item" href="#">
+        <span>◎</span> Goals
+      </a>
+      <a class="nav-item" href="#">
+        <span>▤</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="nav-label">PREFERENCES</div>
+      <a class="nav-item" href="#"><span>⚙</span> Settings</a>
+      <a class="nav-item" href="#"><span>?</span> Help Center</a>
+
+      <div class="upgrade-card">
+        <div class="upgrade-icon">✦</div>
+        <strong>Upgrade your plan</strong>
+        <p>Get more insights into your finances.</p>
+        <button>Explore Plans</button>
+      </div>
+
+      <div class="profile">
+        <div class="avatar">SE</div>
+        <div class="profile-info">
+          <strong>Soliman Emam</strong>
+          <small>Free Account</small>
+        </div>
+        <span class="profile-menu">•••</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back! Here's your financial overview.</p>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-button">⌕</button>
+        <button class="icon-button notification">♧</button>
+        <button class="date-button">▦ December 2026⌄</button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+
+      <article class="summary-card">
+        <div class="card-top">
+          <span>Total Balance</span>
+          <span class="card-icon purple">◈</span>
+        </div>
+        <h2>EGP 24,500.00</h2>
+        <div class="card-footer">
+          <span class="trend positive">↗ 12.8%</span>
+          <span>vs last month</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-top">
+          <span>Total Income</span>
+          <span class="card-icon green">↙</span>
+        </div>
+        <h2>EGP 12,800.00</h2>
+        <div class="card-footer">
+          <span class="trend positive">↗ 8.2%</span>
+          <span>vs last month</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-top">
+          <span>Total Expenses</span>
+          <span class="card-icon orange">↗</span>
+        </div>
+        <h2>EGP 6,450.00</h2>
+        <div class="card-footer">
+          <span class="trend negative">↗ 4.5%</span>
+          <span>vs last month</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-top">
+          <span>Total Savings</span>
+          <span class="card-icon blue">♧</span>
+        </div>
+        <h2>EGP 6,350.00</h2>
+        <div class="card-footer">
+          <span class="trend positive">↗ 15.3%</span>
+          <span>vs last month</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Charts -->
+    <section class="charts-grid">
+
+      <article class="panel income-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Income vs Expenses</h3>
+            <p>Your financial activity over time</p>
+          </div>
+          <button class="select-button">Last 6 Months⌄</button>
+        </div>
+        <div class="income-chart">
+          <canvas id="incomeChart"></canvas>
+        </div>
+      </article>
+
+      <article class="panel expense-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Expenses Breakdown</h3>
+            <p>Where your money goes</p>
+          </div>
+          <button class="select-button">This Month⌄</button>
+        </div>
+
+        <div class="expense-chart">
+          <canvas id="expenseChart"></canvas>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot food"></i> Food <b>35%</b></span>
+          <span><i class="dot transport"></i> Transport <b>15%</b></span>
+          <span><i class="dot shopping"></i> Shopping <b>25%</b></span>
+          <span><i class="dot bills"></i> Bills <b>15%</b></span>
+          <span><i class="dot others"></i> Others <b>10%</b></span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Bottom Sections -->
+    <section class="bottom-grid">
+
+      <article class="panel transactions-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent Transactions</h3>
+            <p>Your latest financial activities</p>
+          </div>
+          <a href="#">View All →</a>
+        </div>
+
+        <div class="transaction-list">
+
+          <div class="transaction">
+            <div class="transaction-icon food-bg">🍔</div>
+            <div class="transaction-info">
+              <strong>Restaurant</strong>
+              <small>Food & Dining · Dec 19</small>
+            </div>
+            <strong class="amount expense-amount">- EGP 250</strong>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-icon salary-bg">💼</div>
+            <div class="transaction-info">
+              <strong>Monthly Salary</strong>
+              <small>Salary · Dec 18</small>
+            </div>
+            <strong class="amount income-amount">+ EGP 8,000</strong>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-icon transport-bg">🚕</div>
+            <div class="transaction-info">
+              <strong>Uber Ride</strong>
+              <small>Transportation · Dec 17</small>
+            </div>
+            <strong class="amount expense-amount">- EGP 120</strong>
+          </div>
+
+          <div class="transaction">
+            <div class="transaction-icon shopping-bg">🛍️</div>
+            <div class="transaction-info">
+              <strong>Shopping</strong>
+              <small>Shopping · Dec 16</small>
+            </div>
+            <strong class="amount expense-amount">- EGP 650</strong>
+          </div>
+
+        </div>
+      </article>
+
+      <article class="panel budget-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Monthly Budget</h3>
+            <p>Your spending limits</p>
+          </div>
+          <a href="#">Details →</a>
+        </div>
+
+        <div class="budget-item">
+          <div class="budget-label">
+            <span>🍔 Food & Dining</span>
+            <strong>EGP 1,750 / 2,500</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill purple-fill" style="width:70%"></div></div>
+          <small>70% used</small>
+        </div>
+
+        <div class="budget-item">
+          <div class="budget-label">
+            <span>🚕 Transportation</span>
+            <strong>EGP 600 / 1,000</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill green-fill" style="width:60%"></div></div>
+          <small>60% used</small>
+        </div>
+
+        <div class="budget-item">
+          <div class="budget-label">
+            <span>🛍️ Shopping</span>
+            <strong>EGP 1,800 / 2,000</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill orange-fill" style="width:90%"></div></div>
+          <small>90% used</small>
+        </div>
+
+      </article>
+
+    </section>
+
+  </main>
+</div>

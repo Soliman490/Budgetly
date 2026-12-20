@@ -1,0 +1,247 @@
+
+:host {
+  display: block;
+}
+
+.primary-button {
+  background: #685be8;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.goal-card {
+  min-width: 0;
+}
+
+.goal-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.goal-icon.purple {
+  background: #f0efff;
+}
+
+.goal-icon.green {
+  background: #e9f9f0;
+}
+
+.goal-icon.orange {
+  background: #fff3e8;
+}
+
+.goal-card h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.goal-card p {
+  color: #9999aa;
+  font-size: 11px;
+  margin-bottom: 22px;
+}
+
+.goal-card h2 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.goal-card h2 small {
+  font-size: 11px;
+  color: #9999aa;
+  font-weight: 400;
+}
+
+.progress-track {
+  height: 8px;
+  background: #f0f0f5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+
+.purple-fill { background: #6c63ff; }
+.green-fill { background: #36b37e; }
+.orange-fill { background: #ff9f43; }
+
+.goal-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: #9999aa;
+  font-size: 10px;
+}
+
+@media (max-width: 1000px) {
+  .goals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Goals form */
+.goal-form-panel {
+  margin-bottom: 22px;
+  padding: 22px;
+}
+
+.goal-form-panel h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+}
+
+.goal-form-panel form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.goal-form-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #55556a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.goal-form-panel input,
+.goal-form-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #e5e5ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #29293a;
+  font: inherit;
+  outline: none;
+}
+
+.goal-form-panel input:focus,
+.goal-form-panel textarea:focus {
+  border-color: #685be8;
+}
+
+.goal-form-panel textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
+}
+
+.secondary-button,
+.delete-button {
+  border: 1px solid #e5e5ed;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: white;
+  color: #55556a;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.delete-button {
+  color: #d84b55;
+  border-color: #f1d5d7;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.goal-deadline {
+  margin-top: 14px;
+}
+
+.error-message {
+  padding: 11px 14px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: #fff0f0;
+  color: #c33;
+  font-size: 12px;
+}
+
+.empty-state {
+  padding: 35px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .goal-form-panel form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.add-savings-section {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.add-savings-section label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #85859A;
+}
+
+.add-savings-section input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #E2E2EC;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.add-savings-section button {
+  white-space: nowrap;
+}
+
+.add-savings-section button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+

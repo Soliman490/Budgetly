@@ -1,0 +1,184 @@
+:host {
+  display: block;
+}
+
+.primary-button {
+  background: #685be8;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+  min-width: 750px;
+}
+
+.data-table th {
+  color: #9999aa;
+  font-weight: 600;
+  background: #fafaff;
+}
+
+.data-table th,
+.data-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f0f0f5;
+}
+
+.data-table td {
+  color: #55566d;
+}
+
+.status {
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.status.expense {
+  background: #fff0e9;
+  color: #e17c4e;
+}
+
+.status.income {
+  background: #eaf8f0;
+  color: #24a76b;
+}
+
+.expense-amount {
+  color: #e17c4e !important;
+  font-weight: 600;
+}
+
+.income-amount {
+  color: #24a76b !important;
+  font-weight: 600;
+}
+
+.form-panel {
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #55566d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #e5e5ef;
+  border-radius: 7px;
+  background: white;
+  color: #33334a;
+  font: inherit;
+  outline: none;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+  border-color: #685be8;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-button,
+.edit-button,
+.delete-button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cancel-button {
+  background: #f0f0f5;
+  color: #55566d;
+}
+
+.edit-button {
+  background: #eeedff;
+  color: #685be8;
+  margin-right: 6px;
+}
+
+.delete-button {
+  background: #fff0e9;
+  color: #d45e45;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+.error-message,
+.success-message {
+  padding: 12px 14px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+.error-message {
+  background: #fff0ee;
+  color: #c64d42;
+}
+
+.success-message {
+  background: #eaf8f0;
+  color: #208653;
+}
+
+.empty-message {
+  padding: 25px 10px;
+  text-align: center;
+  color: #88889a;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+}
